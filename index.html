@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit — Project Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1EFE9;        /* drawing vellum */
+  --paper-deep:#E9E6DD;
+  --ink:#232A30;          /* drafting ink */
+  --ink-soft:#5C6670;
+  --ink-faint:#9AA2A8;
+  --line:#C9C4B6;         /* sheet border lines */
+  --line-strong:#232A30;
+  --arc:#E07B18;          /* weld-arc amber accent */
+  --arc-soft:#FBEEDD;
+  --ok:#3E7D63;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper-deep);
+  color:var(--ink);
+  font-family:"Public Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.55;
+  padding:14px;
+}
+.disp{font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+
+/* ============ drawing sheet frame ============ */
+.sheet{
+  position:relative;
+  max-width:1180px;margin:0 auto;
+  background:var(--paper);
+  border:2px solid var(--line-strong);
+  box-shadow:0 2px 0 rgba(35,42,48,.25), 0 14px 34px rgba(35,42,48,.12);
+}
+.sheet::before{ /* inner border, like a drawing frame */
+  content:"";position:absolute;inset:26px;
+  border:1px solid var(--line-strong);
+  pointer-events:none;
+}
+/* zone letters along the frame edge */
+.zones{position:absolute;pointer-events:none;font-size:10px;color:var(--ink-soft)}
+.zones span{position:absolute;font-family:"IBM Plex Mono",monospace}
+.z-top{top:6px;left:0;right:0;height:14px}
+.z-top span{transform:translateX(-50%)}
+.z-left{top:0;bottom:0;left:7px;width:12px}
+.z-left span{transform:translateY(-50%)}
+@media (max-width:640px){.zones{display:none}.sheet::before{inset:12px}}
+
+.inner{position:relative;padding:54px 56px 40px;z-index:1}
+@media (max-width:640px){.inner{padding:30px 22px 26px}}
+
+/* ============ header / title area ============ */
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.eyebrow .tag{
+  font-size:11px;letter-spacing:.18em;color:var(--arc);
+  font-weight:700;
+}
+.eyebrow .rule{flex:1;height:1px;background:var(--line)}
+.eyebrow .sheetnum{font-size:11px;color:var(--ink-soft)}
+
+h1{
+  font-family:"Archivo Narrow",Arial,sans-serif;
+  font-size:clamp(38px,6vw,64px);
+  line-height:.98;text-transform:uppercase;letter-spacing:.02em;
+  font-weight:700;
+}
+h1 .amp{color:var(--arc)}
+.subtitle{
+  margin-top:14px;max-width:62ch;color:var(--ink-soft);font-size:15px;
+}
+.subtitle strong{color:var(--ink);font-weight:600}
+
+/* ============ index strip ============ */
+.index-strip{
+  margin-top:26px;padding:10px 0;
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:6px 22px;
+  font-size:12px;
+}
+.index-strip a{
+  color:var(--ink-soft);text-decoration:none;letter-spacing:.1em;
+  font-weight:600;
+}
+.index-strip a b{color:var(--arc);margin-right:6px;font-weight:700}
+.index-strip a:hover{color:var(--ink)}
+
+/* ============ bucket sections ============ */
+.bucket{margin-top:44px}
+.bucket-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.balloon{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  border:2px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  background:var(--paper);
+  transition:background .18s,color .18s,border-color .18s;
+}
+.bucket:hover .balloon{background:var(--arc);border-color:var(--arc);color:#fff}
+.bucket-head h2{font-size:22px;font-weight:700}
+.bucket-head .desc{font-size:12.5px;color:var(--ink-faint);letter-spacing:.02em}
+@media (max-width:640px){.bucket-head .desc{display:none}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+
+/* project cards = mini title blocks */
+.card{
+  display:block;text-decoration:none;color:inherit;
+  border:1px solid var(--line-strong);
+  background:#fff;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+a.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(35,42,48,.14)}
+.card-top{
+  padding:12px 14px 10px;min-height:86px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+}
+.card h3{font-size:16.5px;font-weight:700;letter-spacing:.03em}
+.card p{font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.card-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--line);
+  padding:7px 14px;font-size:10.5px;color:var(--ink-faint);
+  letter-spacing:.08em;
+}
+.card-meta .num{font-weight:500}
+.status{font-weight:600}
+.status.live{color:var(--ok)}
+.status.wip{color:var(--arc)}
+.card.stub{background:transparent;border-style:dashed;border-color:var(--ink-faint)}
+.card.stub h3{color:var(--ink-soft)}
+.card.stub:hover{transform:none;box-shadow:none;cursor:default}
+
+/* ============ title block footer ============ */
+.tblock{
+  margin-top:56px;
+  border:2px solid var(--line-strong);
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
+  background:#fff;
+}
+.tb{padding:8px 12px;border-left:1px solid var(--line-strong)}
+.tb:first-child{border-left:none}
+.tb .lbl{font-size:9px;letter-spacing:.16em;color:var(--ink-faint);text-transform:uppercase;font-weight:600}
+.tb .val{font-family:"IBM Plex Mono",monospace;font-size:13px;margin-top:2px}
+.tb .val a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--arc)}
+.tb .val a:hover{color:var(--arc)}
+@media (max-width:640px){
+  .tblock{grid-template-columns:1fr 1fr}
+  .tb:nth-child(3){border-left:none;border-top:1px solid var(--line-strong)}
+  .tb:nth-child(4){border-top:1px solid var(--line-strong)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  a.card:hover{transform:none}
+}
+a:focus-visible,.card:focus-visible{outline:2px solid var(--arc);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="zones z-top">
+    <span style="left:20%">4</span><span style="left:40%">3</span>
+    <span style="left:60%">2</span><span style="left:80%">1</span>
+  </div>
+  <div class="zones z-left">
+    <span style="top:20%">D</span><span style="top:40%">C</span>
+    <span style="top:60%">B</span><span style="top:80%">A</span>
+  </div>
+
+  <div class="inner">
+
+    <div class="eyebrow disp">
+      <span class="tag">Project Index</span>
+      <span class="rule"></span>
+      <span class="sheetnum mono">SHEET 1 OF 1 · REV A</span>
+    </div>
+
+    <h1 class="disp">Built, Welded<span class="amp"> &amp; </span>Shipped</h1>
+    <p class="subtitle">
+      A working index of things I make — <strong>web tools, shop calculators, and
+      house-project trackers</strong> — from an applications engineer who spends the
+      day quoting robotic weld cells and the weekends fixing toilets. Everything here
+      is a single HTML file. Click a card to open it.
+    </p>
+
+    <nav class="index-strip disp" aria-label="Bucket index">
+      <a href="#home"><b>01</b>House &amp; Reno</a>
+      <a href="#shop"><b>02</b>Shop &amp; Engineering</a>
+      <a href="#play"><b>03</b>Games &amp; Leagues</a>
+      <a href="#life"><b>04</b>Fitness &amp; Kitchen</a>
+    </nav>
+
+    <!-- 01 ─ HOUSE & RENO -->
+    <section class="bucket" id="home">
+      <div class="bucket-head">
+        <span class="balloon">01</span>
+        <h2 class="disp">House &amp; Reno</h2>
+        <span class="desc mono">// bathroom build, flooring, drywall</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="renovation-gantt-planner.html">
+          <div class="card-top">
+            <h3 class="disp">Renovation Gantt Planner</h3>
+            <p>Sequence a remodel with dependencies, lag days, and a quick-add task bar. Currently running the second-floor bathroom job.</p>
+          </div>
+          <div class="card-meta mono">
+            <span class="num">DWG-0101</span>
+            <span class="status live">● LIVE</span>
+          </div>
+        </a>
+        <div class="card stub">
+          <div class="card-top">
+            <h3 class="disp">Next Project</h3>
+            <p>Reserved. Vanity build BOM? Tile layout calculator? Drop the file in the repo and link it here.</p>
+          </div>
+          <div class="card-meta mono">
+            <span class="num">DWG-0102</span>
+            <span class="status wip">○ IN WORK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 ─ SHOP & ENGINEERING -->
+    <section class="bucket" id="shop">
+      <div class="bucket-head">
+        <span class="balloon">02</span>
+        <h2 class="disp">Shop &amp; Engineering</h2>
+        <span class="desc mono">// quoting, welding, cost estimating</span>
+      </div>
+      <div class="grid">
+        <div class="card stub">
+          <div class="card-top">
+            <h3 class="disp">Weld Speed Calculator</h3>
+            <p>Travel speed, deposition, and cycle-time math for MIG cells. Add the file as <span class="mono">weld-speed-calculator.html</span>.</p>
+          </div>
+          <div class="card-meta mono">
+            <span class="num">DWG-0201</span>
+            <span class="status wip">○ IN WORK</span>
+          </div>
+        </div>
+        <div class="card stub">
+          <div class="card-top">
+            <h3 class="disp">Quote Builder</h3>
+            <p>Structured quoting template for automation cells — scope, line items, margins.</p>
+          </div>
+          <div class="card-meta mono">
+            <span class="num">DWG-0202</span>
+            <span class="status wip">○ IN WORK</span>
+          </div>
+        </div>
+        <div class="card stub">
+          <div class="card-top">
+            <h3 class="disp">Vendor Directory</h3>
+            <p>Searchable index of suppliers and contacts by category.</p>
+          </div>
+          <div class="card-meta mono">
+            <span class="num">DWG-0203</span>
+            <span class="status wip">○ IN WORK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 ─ GAMES & LEAGUES -->
+    <section class="bucket" id="play">
+      <div class="bucket-head">
+        <span class="balloon">03</span>
+        <h2 class="disp">Games &amp; Leagues</h2>
+        <span class="desc mono">// golf league, dice odds</span>
+      </div>
+      <div class="grid">
+        <div class="card stub">
+          <div class="card-top">
+            <h3 class="disp">Shut the Box Advisor</h3>
+            <p>Ranked box-closing recommendations by survival probability. 1–10 box rules.</p>
+          </div>
+          <div class="card-meta mono">
+            <span class="num">DWG-0301</span>
+            <span class="status wip">○ IN WORK</span>
+          </div>
+        </div>
+        <div class="card stub">
+          <div class="card-top">
+            <h3 class="disp">Golf League Standings</h3>
+            <p>Handicaps, weekly results, and season standings for the league.</p>
+          </div>
+          <div class="card-meta mono">
+            <span class="num">DWG-0302</span>
+            <span class="status wip">○ IN WORK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 ─ FITNESS & KITCHEN -->
+    <section class="bucket" id="life">
+      <div class="bucket-head">
+        <span class="balloon">04</span>
+        <h2 class="disp">Fitness &amp; Kitchen</h2>
+        <span class="desc mono">// running, lifting, gluten-free cooking</span>
+      </div>
+      <div class="grid">
+        <div class="card stub">
+          <div class="card-top">
+            <h3 class="disp">Workout Tracker</h3>
+            <p>Strength + run logging PWA with pace calc and history.</p>
+          </div>
+          <div class="card-meta mono">
+            <span class="num">DWG-0401</span>
+            <span class="status wip">○ IN WORK</span>
+          </div>
+        </div>
+        <div class="card stub">
+          <div class="card-top">
+            <h3 class="disp">Recipe Box</h3>
+            <p>Gluten-free recipe storage — grill-heavy, zero soy sauce.</p>
+          </div>
+          <div class="card-meta mono">
+            <span class="num">DWG-0402</span>
+            <span class="status wip">○ IN WORK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- title block -->
+    <footer class="tblock" aria-label="Title block">
+      <div class="tb">
+        <div class="lbl disp">Drawn by</div>
+        <div class="val">KIT — WASHINGTON, MO</div>
+      </div>
+      <div class="tb">
+        <div class="lbl disp">Discipline</div>
+        <div class="val">APPS ENG / AUTOMATION</div>
+      </div>
+      <div class="tb">
+        <div class="lbl disp">Revision</div>
+        <div class="val">A — <span id="revdate">2026-07-17</span></div>
+      </div>
+      <div class="tb">
+        <div class="lbl disp">Source</div>
+        <div class="val"><a href="https://github.com/" id="ghlink">github repo</a></div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<script>
+// keep the title-block date current whenever the page is opened
+document.getElementById('revdate').textContent = new Date().toISOString().slice(0,10);
+</script>
+
+</body>
+</html>
